@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class KeySystemController : MonoBehaviour
@@ -7,13 +6,11 @@ public class KeySystemController : MonoBehaviour
     public bool KeyDropEnabled = true;
     public int KeysBalance = 0;
 
-    [SerializeField] int NumberOfLocations = 1; //How many locations. Starts from 0, but 0 its 1
     [SerializeField] int KillsMinimumForKeys = 2;
     [SerializeField] int KillsMaximumForKeys = 6;
-    [SerializeField] float LocationMultiplier = 1.5f;
+    [SerializeField] RandomDropSystem randomDropSystem;
 
     private int kills = 0;
-    private List<List<EnemyHealthSystem>> _EnemyListsByLocation = new List<List<EnemyHealthSystem>>();
     public bool DropNeedCheck()
     {
         if (KeyDropEnabled)
@@ -22,21 +19,16 @@ public class KeySystemController : MonoBehaviour
             if (kills >= KillsMaximumForKeys)
             {
                 kills = 0;
-                return true; //Drop
+                return randomDropSystem.DropKey(true); //Force drop key
             }
             else if (kills < KillsMinimumForKeys)
             {
-                return false; //Don't drop
+                return randomDropSystem.DropKey(false, true); //Restrict drop key
             }
             else
             {
-                int number1 = Random.Range(0, 5);
-                int number2 = Random.Range(0, 5);
-                if (number1 == number2)
-                {
                     kills = 0;
-                    return true; //Drop
-                }
+                    return randomDropSystem.DropKey(false); //Regular drop chance
             }
         }
         return false; //Defaut is false   

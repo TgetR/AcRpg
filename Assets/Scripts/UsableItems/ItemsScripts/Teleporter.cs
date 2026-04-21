@@ -14,5 +14,4 @@ public class Teleporter : MonoBehaviour
         int rand = Random.Range(0, teleporterPointsTransform.Count);
         transform.position = teleporterPointsTransform[rand].position;
     }
-    
 }

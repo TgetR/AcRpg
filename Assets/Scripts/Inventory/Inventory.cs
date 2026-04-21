@@ -46,6 +46,7 @@ public class Inventory : MonoBehaviour
     void GetSlots()
     {
         _slots = GameObject.FindGameObjectsWithTag("InventorySlot").ToList();
+        GameObject.Find("Inventory").SetActive(false);
     }
 
     void GetAndConvertShopItems(List<ShopItemData> shopItems)
@@ -81,6 +82,26 @@ public class Inventory : MonoBehaviour
         }
     }
     
+    public void AddItem(InventoryItem item)
+    {
+        _inventoryItems.Add(item);
+        if(_slots.Count > _activeSlots)
+        {
+            _slots[_activeSlots].transform.GetChild(0).GetComponent<Image>().sprite = item.icon;
+            _slots[_activeSlots].GetComponentInChildren<TMP_Text>().text = item.itemDescription;
+            _activeSlots++;
+        }
+        else 
+        {
+            Debug.LogWarning("Not enough inventory slots for all items!");
+            Debug.Log("DEBUG INFO:");
+            Debug.Log("Active Slots: " + _activeSlots);
+            Debug.Log("Total Slots: " + _slots.Count);
+            Debug.Log("Last Added Item: " + item.itemDescription);
+            Debug.Log("Inventory Items: " + _inventoryItems.Count);
+        }
+    }
+
     public List<InventoryItem> GetInventoryItems()
     {
         return _inventoryItems;

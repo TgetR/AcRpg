@@ -1114,7 +1114,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &41818449
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25148,7 +25148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e619ee0acc5264c4797c34a294a66c61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  teleporterPointsTransform: []
+  teleporterPointsTransform:
+  - {fileID: 772527689}
+  - {fileID: 1701415710}
+  - {fileID: 720990888}
 --- !u!114 &1073405569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33118,7 +33121,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.007507324, y: -436}
+  m_AnchoredPosition: {x: -0.0075683594, y: -436}
   m_SizeDelta: {x: -1414.5, y: -966.325}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1394179598
@@ -58746,6 +58749,7 @@ GameObject:
   - component: {fileID: 1929766952}
   - component: {fileID: 1929766953}
   - component: {fileID: 1929766954}
+  - component: {fileID: 1929766955}
   m_Layer: 0
   m_Name: GameController
   m_TagString: GameController
@@ -58886,10 +58890,24 @@ MonoBehaviour:
   KeysCanUse: 1
   KeyDropEnabled: 1
   KeysBalance: 0
-  NumberOfLocations: 1
   KillsMinimumForKeys: 2
   KillsMaximumForKeys: 6
-  LocationMultiplier: 1.5
+  randomDropSystem: {fileID: 1929766955}
+--- !u!114 &1929766955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929766945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3cc67ebc3e05114ea86bc3aa5e34b25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomDropSystem
+  rolls: 1
+  teleporterChanceInPercent: 5
+  keyChanceInPercent: 20
 --- !u!1 &1930478312
 GameObject:
   m_ObjectHideFlags: 0
@@ -64070,6 +64088,67 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1001 &6162498002747186587
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.965551
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.704863
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439595155027021771, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6902549871417138674, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: m_Name
+      value: Teleporter
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056444517423412608, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 1929766953}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 193aae3a5aa5d6d4aa43ff33022bbfda, type: 3}
 --- !u!224 &6695056293149107581
 RectTransform:
   m_ObjectHideFlags: 0
@@ -64324,3 +64403,4 @@ SceneRoots:
   - {fileID: 772527689}
   - {fileID: 1701415710}
   - {fileID: 720990888}
+  - {fileID: 6162498002747186587}

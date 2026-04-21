@@ -21,6 +21,7 @@ public class UsableItem : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.O)) //Random key for debug, not important
         {
             countOfItems[0] = 10;
+            Debug.Log("Count of items updated for debug.");
             if(isHotBarUpdating) isHotBarUpdating = false;
             else isHotBarUpdating = true;
         }
@@ -30,7 +31,7 @@ public class UsableItem : MonoBehaviour
             HotBarUpdate();
         }
 
-        if (Input.GetKeyDown(KeyCode.Keypad1) && countOfItems[0] > 0)
+        if (Input.GetKeyDown(KeyCode.F1) && countOfItems[0] > 0)
         {
             Use();
             countOfItems[0]--;

@@ -12,7 +12,9 @@ public class EnemyHealthSystem : MonoBehaviour
     private ArenaSpawner _arenaSpawner;
     private StatsManager _Smanager;
     private KeySystemController _KeySystem;
+    private RandomDropSystem _RandomDropSystem;
     private ArenaCounter _arenaCounter;
+    private bool _itemDropped = false;
     
     void Start()
     {
@@ -26,13 +28,24 @@ public class EnemyHealthSystem : MonoBehaviour
         _questChecker = gameController.GetComponent<QuestChecker>();
         _Smanager = gameController.GetComponent<StatsManager>();
         _KeySystem = gameController.GetComponent<KeySystemController>();
+        _RandomDropSystem = gameController.GetComponent<RandomDropSystem>();
     }
 
     void Update()
     {
         if (HP <= 0)
         {
-            if (_KeySystem.DropNeedCheck()) Instantiate(Resources.Load("Prefabs/Key"), transform.position, Quaternion.identity);
+            if (_KeySystem.DropNeedCheck() && !_itemDropped)
+            {
+                Instantiate(Resources.Load("Prefabs/Key"), transform.position, Quaternion.identity);
+                _itemDropped = true;
+            }
+            else if(_RandomDropSystem.DropTeleporter() && !_itemDropped)
+            {
+                Instantiate(Resources.Load("Prefabs/Teleporter"), transform.position, Quaternion.identity);
+                _itemDropped = true;
+            }
+
 
             Destroy(this.gameObject);
             _Smanager.xpCount += xpReach;
